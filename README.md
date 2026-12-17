@@ -22,13 +22,13 @@ Copy-Item .env.example .env
 
 If you already have a `.env`, skip the copy command. Set `GROQ_API_KEY` in that file using a key from the [Groq console](https://console.groq.com/keys). Keep the key private.
 
-### 2. Choose the study materials
+### 2. Use the included study indexes
 
-**Quick start:** Skip to step 3 to use the three included indexes in `demo_vectors/`. Each contains five original study notes from `build_demo.py`. Try asking about precision and recall, lists and tuples, or scatter plots. The demo covers only these short notes. The embedding model downloads on first use.
+Continue to step 3 to use the 2,935 passages already indexed in `vectors/`. No PDFs or indexing step are required. The embedding model downloads on first use.
 
-**Optional custom library:** Each file in `vectors/` takes precedence over the corresponding demo index. PDFs and custom indexes stay local. Restart the API after changing indexes.
+#### Optional rebuild
 
-Place three text-based PDFs in the project root using these exact filenames.
+To replace the included indexes, place three text-based PDFs in the project root using these exact filenames. Rebuilding overwrites all three tracked JSON files. Review changes before committing because the files contain readable text. Restart the API after rebuilding.
 
 | Subject | PDF | Generated index |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ In a second PowerShell terminal in the same folder, run
 
 Open [Streamlit](http://localhost:8501) and try asking “What is the difference between a Python list and a tuple?”
 
-For a terminal-only session, run `.\.venv\Scripts\python.exe RAG_Agentic2.py` after indexing. Type `exit` to quit.
+For a terminal-only session, run `.\.venv\Scripts\python.exe RAG_Agentic2.py` after setup. Type `exit` to quit.
 
 ## API example
 

@@ -18,11 +18,10 @@ llm=ChatGroq(
     temperature=0.2
 )
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+
+
 def load_store(subject):
-    filename = subject + ".json"
-    path = os.path.join("vectors", filename)
-    if not os.path.isfile(path):
-        path = os.path.join("demo_vectors", filename)
+    path = os.path.join("vectors", subject + ".json")
     return InMemoryVectorStore.load(path, embeddings)
 
 

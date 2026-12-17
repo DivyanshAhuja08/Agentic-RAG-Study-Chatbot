@@ -26,6 +26,9 @@ AgenticBot.py
 StudentsDataSet.csv
 chat_history.json
 
-# Local study materials and generated indexes
+# Keep PDFs and unrelated indexes local
 *.pdf
-/vectors/
+/vectors/*
+!/vectors/machine_learning.json
+!/vectors/python.json
+!/vectors/data_visualization.json
