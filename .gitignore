@@ -1,0 +1,31 @@
+# Local credentials and environments
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+env/
+.streamlit/secrets.toml
+
+# Python and editor files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.vscode/
+.idea/
+.github/modernize/
+
+# Standalone exercises and student records
+/practice/
+SimpleAibot.py
+SimpleAgent.py
+QueryBot.py
+AgenticBot.py
+*.ipynb
+StudentsDataSet.csv
+chat_history.json
+
+# Local study materials and generated indexes
+*.pdf
+/vectors/

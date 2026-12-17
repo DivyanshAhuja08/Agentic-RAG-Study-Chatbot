@@ -1,0 +1,16 @@
+jupyter
+numpy
+pandas
+python-dotenv
+langchain-core
+langchain-groq
+pydantic
+langgraph
+langchain-huggingface
+sentence-transformers
+langchain-text-splitters
+pypdf
+fastapi
+uvicorn
+streamlit
+requests
