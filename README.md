@@ -22,7 +22,11 @@ Copy-Item .env.example .env
 
 If you already have a `.env`, skip the copy command. Set `GROQ_API_KEY` in that file using a key from the [Groq console](https://console.groq.com/keys). Keep the key private.
 
-### 2. Prepare the study materials
+### 2. Choose the study materials
+
+**Quick start:** Skip to step 3 to use the three included indexes in `demo_vectors/`. Each contains five original study notes from `build_demo.py`. Try asking about precision and recall, lists and tuples, or scatter plots. The demo covers only these short notes. The embedding model downloads on first use.
+
+**Optional custom library:** Each file in `vectors/` takes precedence over the corresponding demo index. PDFs and custom indexes stay local. Restart the API after changing indexes.
 
 Place three text-based PDFs in the project root using these exact filenames.
 
@@ -32,7 +36,7 @@ Place three text-based PDFs in the project root using these exact filenames.
 | Python | `Python.pdf` | `vectors/python.json` |
 | Data visualization | `DV.pdf` | `vectors/data_visualization.json` |
 
-Build all three indexes before starting the API. The first run downloads the embedding model. Run this command again after replacing any PDF.
+To build all three custom indexes, run the following command after placing or replacing the PDFs.
 
 ```powershell
 .\.venv\Scripts\python.exe RAG_Agentic.py

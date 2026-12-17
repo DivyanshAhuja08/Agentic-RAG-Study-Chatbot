@@ -18,9 +18,17 @@ llm=ChatGroq(
     temperature=0.2
 )
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
-ml_store =InMemoryVectorStore.load("vectors/machine_learning.json", embeddings)
-python_store =InMemoryVectorStore.load("vectors/python.json", embeddings)
-viz_store=InMemoryVectorStore.load("vectors/data_visualization.json", embeddings)
+def load_store(subject):
+    filename = subject + ".json"
+    path = os.path.join("vectors", filename)
+    if not os.path.isfile(path):
+        path = os.path.join("demo_vectors", filename)
+    return InMemoryVectorStore.load(path, embeddings)
+
+
+ml_store = load_store("machine_learning")
+python_store = load_store("python")
+viz_store = load_store("data_visualization")
 
 def search(store,query):
     results=store.similarity_search(query,k=3)
@@ -49,7 +57,7 @@ def agent(state:MessagesState):
     instruction=SystemMessage(
         content=(
             """ Use the tools to answer the Subject questions,
-             Answer only from tools results 
+             Answer only from tools results
               If answer is not there ,say you don't know
               Reply to greetings directly
               Write in plain text  without Markdown.
